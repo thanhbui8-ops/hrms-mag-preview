@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>My Masterise — Onboarding</title>
+  <link rel="stylesheet" href="../design-system/base.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; overflow: hidden; }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: #1a1a1a;
+    }
+
+    /* ── Phone shell ── */
+    .phone {
+      position: relative;
+      width: 375px;
+      height: 812px;
+      overflow: hidden;
+      background: var(--bg-page);
+      box-shadow: 0 0 60px rgba(0,0,0,0.5);
+      border-radius: 44px;
+    }
+
+    /* ── Screen ── */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      opacity: 0;
+      visibility: hidden;   /* hides ALL children including absolutely-positioned ones */
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0s 0.22s;
+    }
+    .screen.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: all;
+      transition: opacity 0.22s ease, visibility 0s 0s;
+    }
+
+    /* ── Status bar ── */
+    .status-bar {
+      height: 44px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 0 20px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .status-bar--dark { color: var(--text-invert); }
+    .status-bar--light { color: var(--text-primary); }
+    .status-bar__right { display: flex; align-items: center; gap: 5px; }
+
+    /* ── Nav Header (brand brown) ── */
+    .nav-header {
+      height: 44px;
+      background: var(--bg-brand-primary);
+      display: flex;
+      align-items: center;
+      padding: 0 var(--spacing-md);
+      gap: var(--spacing-md);
+      flex-shrink: 0;
+    }
+    .nav-header__back {
+      display: flex; align-items: center; justify-content: center;
+      width: 44px; height: 44px;
+      background: transparent; border: none; cursor: pointer;
+      color: var(--text-invert);
+      margin-left: -8px;
+    }
+    .nav-header__title {
+      font-size: 18px; font-weight: 700;
+      color: var(--text-invert);
+      flex: 1;
+    }
+
+    /* ── Shared scrollbar hide ── */
+    ::-webkit-scrollbar { display: none; }
+    * { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* ── Shared btn ── */
+    .btn {
+      display: flex; align-items: center; justify-content: center;
+      width: 100%; border: none; cursor: pointer;
+      font-size: 16px; font-weight: 700; line-height: 24px;
+    }
+    .btn--primary {
+      background: var(--bg-brand-primary); color: var(--text-invert);
+      padding: var(--spacing-md); border-radius: var(--radius-xs);
+    }
+    .btn--primary:disabled {
+      background: var(--bg-disable); color: var(--text-disable);
+      cursor: not-allowed;
+    }
+    .btn--secondary {
+      background: var(--bg-brand-secondary); color: var(--text-brand);
+      padding: var(--spacing-md); border-radius: var(--radius-xs);
+    }
+
+    /* ── Lang toggle ── */
+    .lang-toggle {
+      display: flex;
+      background: rgba(0,0,0,0.08);
+      border-radius: 20px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .lang-toggle--light { background: rgba(0,0,0,0.06); }
+    .lang-btn {
+      background: transparent; border: none; cursor: pointer;
+      font-size: 11px; font-weight: 700;
+      padding: 4px 10px; border-radius: 16px;
+      line-height: 16px;
+    }
+    .lang-btn.active--dark { background: var(--bg-surface-white); color: var(--text-brand); }
+    .lang-btn.active--light { background: var(--bg-brand-primary); color: var(--text-invert); }
+    .lang-btn:not(.active--dark):not(.active--light) { color: var(--text-secondary); }
+
+    /* ════════════════════════════════
+       SCREEN 1 — LOGIN
+    ════════════════════════════════ */
+    #screen-login {
+      background-image: url('graphic_mag_pattern_white.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+    #screen-login .status-bar { color: var(--text-invert); }
+
+    .login-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 var(--spacing-xl);
+      gap: var(--spacing-3xl);
+    }
+    .login-logo-wrap {
+      display: flex; flex-direction: column; align-items: center;
+      gap: var(--spacing-lg);
+    }
+    .login-logo { width: 160px; height: auto; object-fit: contain; }
+    .login-tagline {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-invert); text-align: center;
+      line-height: 20px; opacity: 0.85;
+    }
+    .login-actions {
+      width: 100%; display: flex; flex-direction: column;
+      align-items: center; gap: var(--spacing-xl);
+    }
+    .btn-ms {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center;
+      gap: var(--spacing-xs);
+      padding: var(--spacing-md);
+      background: var(--bg-surface-white);
+      border: none; border-radius: var(--radius-xs);
+      cursor: pointer;
+      font-size: 16px; font-weight: 700; color: var(--text-primary);
+    }
+    .btn-ms__logo { width: 20px; height: 20px; flex-shrink: 0; }
+    .btn-new-employee {
+      background: transparent; border: none;
+      color: var(--text-invert);
+      font-size: 16px; font-weight: 700; cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .login-footer {
+      padding: var(--spacing-xl); text-align: center;
+      font-size: 10px; color: var(--text-invert); opacity: 0.45;
+    }
+
+    /* ════════════════════════════════
+       SCREEN 2 — ONBOARD CODE
+    ════════════════════════════════ */
+    #screen-code { background: var(--bg-surface-white); }
+
+    .code-body {
+      flex: 1; overflow: hidden;
+      display: flex; flex-direction: column;
+      padding: var(--spacing-3xl) var(--spacing-xl) 0;
+    }
+    .code-title {
+      font-size: 20px; font-weight: 700;
+      color: var(--text-primary); line-height: 28px;
+      text-align: center;
+    }
+    .code-subtitle {
+      font-size: 13px; font-weight: 400;
+      color: var(--text-secondary); line-height: 18px;
+      margin-top: var(--spacing-xs);
+      text-align: center;
+    }
+    .code-subtitle strong { color: var(--text-primary); font-weight: 700; }
+    .code-input-row {
+      display: flex; gap: var(--spacing-md);
+      justify-content: center;
+      margin-top: var(--spacing-xl);
+      padding: 0 var(--spacing-xs);
+    }
+    .code-char {
+      width: 36px;
+      display: flex; flex-direction: column; align-items: center; gap: var(--spacing-2xs);
+    }
+    .code-char__val {
+      font-size: 28px; font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1; min-height: 36px;
+      display: flex; align-items: center;
+    }
+    .code-char__line {
+      width: 100%; height: 2px;
+      background: var(--border-enable);
+      border-radius: var(--radius-xs);
+      transition: background 0.2s;
+    }
+    .code-char.filled .code-char__line { background: var(--bg-brand-primary); }
+    .code-input-row.has-error .code-char__line { background: var(--border-error); }
+    .code-error {
+      min-height: 20px;
+      margin-top: var(--spacing-xs);
+      padding: 0 var(--spacing-xs);
+      font-size: 12px;
+      line-height: 20px;
+      color: var(--text-error);
+      opacity: 0;
+    }
+    .code-error.visible { opacity: 1; }
+
+    /* Continue btn between input and keyboard */
+    .code-continue-wrap {
+      margin-top: auto;
+      padding: var(--spacing-md) 0 var(--spacing-xs);
+    }
+
+    /* QWERTY keyboard */
+    .qwerty-kb { padding: 0 0 var(--spacing-sm); background: var(--bg-surface-grey); }
+    .qwerty-row {
+      display: flex; justify-content: center;
+      gap: var(--spacing-2xs); padding: var(--spacing-2xs);
+    }
+    .qkey {
+      height: 40px; min-width: 32px; flex: 1;
+      background: var(--bg-surface-white);
+      border: none; border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-small);
+      font-size: 16px; font-weight: 400;
+      color: var(--text-primary); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .qkey--action {
+      background: var(--bg-disable); font-size: 13px; font-weight: 700;
+      min-width: 44px; flex: 1.4;
+    }
+    .qkey--space { flex: 4; font-size: 14px; }
+    .qkey--go {
+      background: var(--bg-brand-primary); color: var(--text-invert);
+      font-size: 14px; font-weight: 700;
+    }
+    .qkey--del { font-size: 18px; }
+
+    /* ════════════════════════════════
+       SCREEN 3 — WELCOME
+    ════════════════════════════════ */
+    #screen-welcome {
+      background-image: url('background_welcome.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .welcome-topbar {
+      height: 44px; flex-shrink: 0;
+      display: flex; align-items: center;
+      justify-content: flex-end;
+      padding: 0 var(--spacing-md);
+    }
+    .welcome-scroll {
+      flex: 1; overflow-y: auto;
+      padding: 0 var(--spacing-xl) 140px;
+      display: flex; flex-direction: column;
+      align-items: center;
+    }
+    .welcome-logo-wrap {
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--spacing-xl) 0 var(--spacing-3xl);
+    }
+    .welcome-logo { width: 140px; height: auto; object-fit: contain; }
+    .welcome-intro {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-secondary);
+      align-self: flex-start;
+      margin-bottom: var(--spacing-2xs);
+    }
+    .welcome-title {
+      font-size: 28px; font-weight: 700;
+      color: var(--text-brand); line-height: 32px;
+      align-self: flex-start;
+      margin-bottom: var(--spacing-md);
+    }
+    .welcome-text {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-primary); line-height: 22px;
+      align-self: flex-start;
+    }
+    .welcome-text p { margin-bottom: var(--spacing-md); }
+    .welcome-text p:last-child { color: var(--text-secondary); }
+    .welcome-cta-wrap {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--bg-surface-white);
+      border-top: 1px solid var(--bg-divider-grey);
+      padding: var(--spacing-xs) var(--spacing-md);
+      padding-bottom: calc(var(--spacing-xs) + env(safe-area-inset-bottom));
+      opacity: 0; transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      pointer-events: none; z-index: 10;
+    }
+    .welcome-cta-wrap.visible { opacity: 1; transform: translateY(0); pointer-events: all; }
+
+    /* ════════════════════════════════
+       SCREEN 4 — HOME DASHBOARD
+    ════════════════════════════════ */
+    #screen-home { background: var(--bg-surface-white); }
+
+    .home-scroll { flex: 1; overflow-y: auto; padding-bottom: 88px; position: relative; z-index: 1; }
+    #screen-home {
+      background-image: url('bg_landing_page.png');
+      background-repeat: no-repeat;
+      background-size: 100% auto;
+      background-position: top center;
+    }
+
+    /* Hero — transparent, centered layout */
+    .home-hero {
+      background: transparent;
+      padding: var(--spacing-md) var(--spacing-md) var(--spacing-xl);
+    }
+    .home-hero__topbar {
+      display: flex; align-items: center;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+    }
+    .home-hero__exit {
+      display: flex; align-items: center; gap: var(--spacing-2xs);
+      background: transparent; border: none; cursor: pointer;
+      font-size: 14px; font-weight: 700; line-height: 20px; color: var(--text-brand);
+    }
+    /* Centered stacked layout */
+    .home-hero__content {
+      display: flex; flex-direction: column;
+      align-items: center; gap: var(--spacing-xs);
+    }
+    .home-hero__avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--bg-surface-grey);
+      overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .home-hero__avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .home-hero__info { text-align: center; }
+    .home-hero__greeting {
+      font-size: 10px; font-weight: 400; line-height: 12px;
+      color: var(--text-secondary); margin-bottom: var(--spacing-3xs);
+    }
+    .home-hero__name {
+      font-size: 20px; font-weight: 700;
+      color: var(--text-primary); line-height: 28px;
+    }
+    .home-hero__position {
+      font-size: 14px; font-weight: 400; line-height: 20px;
+      color: var(--text-secondary); margin-bottom: var(--spacing-xs);
+    }
+    .home-hero__link {
+      font-size: 14px; font-weight: 700; line-height: 20px;
+      color: var(--text-brand); background: none;
+      border: none; cursor: pointer; padding: 0;
+    }
+
+    /* Countdown — white card */
+    .countdown-card {
+      background: var(--bg-surface-white);
+      margin: var(--spacing-xs) var(--spacing-md);
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-small);
+      padding: var(--spacing-md);
+    }
+    .countdown-label {
+      font-size: 16px; font-weight: 700; line-height: 24px;
+      color: var(--text-primary); margin-bottom: var(--spacing-sm);
+      text-align: center;
+    }
+    .countdown-row { display: flex; gap: var(--spacing-xs); }
+    .countdown-unit {
+      flex: 1; background: var(--bg-brand-secondary);
+      border-radius: var(--radius-xs);
+      padding: var(--spacing-xs) var(--spacing-2xs);
+      text-align: center;
+    }
+    .countdown-unit__val {
+      font-size: 20px; font-weight: 700;
+      color: var(--text-brand); display: block; line-height: 28px;
+    }
+    .countdown-unit__lbl {
+      font-size: 10px; font-weight: 400; line-height: 12px;
+      color: var(--text-secondary); margin-top: var(--spacing-2xs); display: block;
+    }
+
+    /* Content area */
+    .home-content {
+      padding: 0 var(--spacing-md);
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .home-section-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 24px;
+      color: var(--text-primary);
+      display: block;
+      text-align: center;
+    }
+
+    /* Alert banners */
+    .alert-banner {
+      border-radius: var(--radius-xs);
+      padding: var(--spacing-sm) var(--spacing-md);
+      display: flex; align-items: flex-start; gap: var(--spacing-xs);
+      margin-top: var(--spacing-xs);
+    }
+    .alert-banner--warning { background: var(--bg-warning-secondary); }
+    .alert-banner__icon-wrap {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--bg-warning-primary);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .alert-banner__icon-wrap .material-symbols-outlined {
+      font-size: 18px; color: var(--text-invert);
+    }
+    .alert-banner__body { flex: 1; }
+    .alert-banner__text {
+      font-size: 14px; font-weight: 400;
+      color: var(--text-primary); line-height: 20px;
+    }
+    .alert-banner__deadline {
+      font-size: 14px; font-weight: 700; line-height: 20px;
+      color: var(--text-primary);
+    }
+    .alert-banner__link {
+      font-size: 14px; font-weight: 700; line-height: 20px;
+      color: var(--text-brand); background: none;
+      border: none; cursor: pointer; padding: 0;
+      margin-top: var(--spacing-2xs); display: block;
+    }
+
+    /* Section card */
+    .section-card {
+      background: var(--bg-surface-white);
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-small);
+      overflow: hidden;
+      margin-top: var(--spacing-xs);
+    }
+    .section-card__header {
+      padding: var(--spacing-md) var(--spacing-md) var(--spacing-xs);
+      font-size: 16px; font-weight: 700; line-height: 24px; color: var(--text-primary);
+      text-align: center;
+    }
+
+    /* Onboard info card rows */
+    .info-row {
+      display: flex; align-items: flex-start; gap: var(--spacing-sm);
+      padding: var(--spacing-sm) var(--spacing-md);
+      border-bottom: 1px solid var(--bg-divider-grey);
+    }
+    .info-row:last-child { border-bottom: none; }
+    .info-row__icon {
+      font-size: 20px; color: var(--text-brand);
+      flex-shrink: 0; width: 24px; margin-top: 1px;
+    }
+    .info-row__label {
+      font-size: 10px; font-weight: 400;
+      color: var(--text-secondary); line-height: 12px;
+    }
+    .info-row__value {
+      font-size: 14px; font-weight: 700;
+      color: var(--text-primary); line-height: 20px;
+    }
+    .info-row__phone {
+      font-size: 14px; font-weight: 700; line-height: 20px;
+      color: var(--text-brand); text-decoration: none;
+    }
+    .contact-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--bg-brand-secondary);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-avatar__initials {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--text-brand);
+    }
+
+    /* Resource image cards */
+    .resource-img-card {
+      cursor: pointer; border: none; background: none;
+      padding: 0; width: 100%; text-align: left;
+    }
+    .resource-img-card + .resource-img-card { margin-top: var(--spacing-xl); }
+    /* Full-cover image using graphic_mag_pattern_brown.png */
+    .resource-img-card__cover {
+      width: 100%; height: 160px;
+      border-radius: var(--radius-xs);
+      background-image: url('Handbook image.png');
+      background-size: cover;
+      background-position: center;
+      display: block;
+      overflow: hidden;
+    }
+    .resource-img-card__sub {
+      font-size: 10px; font-weight: 400; line-height: 12px;
+      color: var(--text-secondary); margin-top: var(--spacing-2xs);
+    }
+    .resource-img-card__title {
+      font-size: 16px; font-weight: 700;
+      color: var(--text-primary); line-height: 24px;
+      text-align: left;
+    }
+    .resource-title-row {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-right: 72px;
+    }
+    .resource-title-row .office-section__link {
+      position: absolute;
+      right: 0;
+    }
+
+    /* Office tour section */
+    .office-section {
+      background: var(--bg-surface-white);
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-small);
+      overflow: hidden;
+      margin-top: var(--spacing-xs);
+      padding: var(--spacing-md);
+    }
+    .office-section__header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--spacing-sm);
+    }
+    .office-section__title {
+      font-size: 16px; font-weight: 700; line-height: 24px; color: var(--text-primary);
+      text-align: center;
+      width: 100%;
+    }
+    .office-section__link {
+      font-size: 14px; font-weight: 700; line-height: 20px; color: var(--text-brand);
+      background: none; border: none; cursor: pointer;
+    }
+    .office-item {
+      display: flex; align-items: flex-start; gap: var(--spacing-sm);
+      padding: var(--spacing-xs) 0;
+      border-bottom: 1px solid var(--bg-divider-grey);
+    }
+    .office-item:last-child { border-bottom: none; }
+    .office-item__icon {
+      width: 64px; height: 64px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .office-item__body { flex: 1; }
+    .office-item__city { font-size: 14px; font-weight: 700; line-height: 20px; color: var(--text-primary); }
+    .office-item__addr { font-size: 14px; font-weight: 400; color: var(--text-secondary); line-height: 20px; margin-top: var(--spacing-3xs); }
+    .office-item__map {
+      font-size: 14px; font-weight: 700; line-height: 20px; color: var(--text-brand);
+      background: none; border: none; cursor: pointer;
+      margin-top: var(--spacing-2xs); display: block;
+    }
+
+    /* Social */
+    .social-section {
+      background: var(--bg-surface-white);
+      border-radius: var(--radius-xs);
+      box-shadow: var(--shadow-small);
+      padding: var(--spacing-md);
+      margin-top: var(--spacing-xs);
+    }
+    .social-title { font-size: 16px; font-weight: 700; line-height: 24px; color: var(--text-primary); text-align: center; margin-bottom: var(--spacing-sm); }
+    .social-row { display: flex; gap: var(--spacing-sm); justify-content: center; }
+    .social-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-xs);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 700; line-height: 24px; cursor: pointer; border: none;
+      background: var(--bg-brand-secondary); color: var(--text-brand);
+    }
+    .social-icon .material-symbols-outlined { font-size: 20px; }
+
+    /* Sticky CTA */
+    #screen-home .home-cta {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--bg-surface-white);
+      border-top: 1px solid var(--bg-divider-grey);
+      padding: var(--spacing-xs) var(--spacing-md);
+      padding-bottom: calc(var(--spacing-xs) + env(safe-area-inset-bottom));
+      z-index: 10;
+    }
+
+    /* ════════════════════════════════
+       SCREEN 5 — TASKS
+    ════════════════════════════════ */
+    #screen-tasks {
+      position: absolute;
+      inset: 0;
+      width: auto;
+      height: auto;
+      background: var(--bg-surface-white);
+      overflow-x: hidden;
+    }
+
+    .journey-scroll {
+      flex: 1;
+      width: 100%;
+      max-width: 100%;
+      overflow-y: auto;
+      overflow-x: hidden;
+      background: var(--bg-surface-white);
+      padding: var(--spacing-md) 0 90px;
+    }
+    .journey-panel {
+      padding: 0 var(--spacing-md);
+      background: var(--bg-surface-white);
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .journey-panel--list {
+      padding: 0;
+      margin-top: var(--spacing-sm);
+    }
+    .journey-inform {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      width: 100%;
+      padding: var(--spacing-md);
+      border-radius: var(--radius-xs);
+      background: var(--bg-surface-white);
+      border: 1px solid var(--bg-divider-grey);
+    }
+    .journey-inform__media {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    .journey-inform__message {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+    .journey-inform__date {
+      font-weight: 700;
+      color: var(--text-warning);
+    }
+    .journey-list {
+      background: var(--bg-surface-white);
+      overflow: hidden;
+      width: 100%;
+      max-width: 100%;
+    }
+    .task-item {
+      background: var(--bg-surface-white);
+      display: flex; align-items: center; gap: var(--spacing-xs);
+      min-height: 56px;
+      padding: var(--spacing-sm) var(--spacing-xs) var(--spacing-sm) var(--spacing-md);
+      cursor: pointer; border: none; width: 100%; max-width: 100%; text-align: left;
+      position: relative;
+      overflow: hidden;
+    }
+    .task-item::after {
+      content: '';
+      position: absolute;
+      left: var(--spacing-md);
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--bg-divider-grey);
+    }
+    .task-item:last-child::after { display: none; }
+    .task-item.locked {
+      cursor: default;
+    }
+    .task-check {
+      width: 22px; height: 22px; border: 2px solid var(--border-enable);
+      border-radius: var(--spacing-2xs); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      background: var(--bg-surface-white);
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .task-item.done .task-check {
+      background: var(--bg-brand-primary); border-color: var(--bg-brand-primary);
+    }
+    .task-item.locked .task-check {
+      background: var(--bg-disable);
+      border-color: var(--bg-disable);
+      cursor: not-allowed;
+    }
+    .check-icon { font-size: 14px; color: var(--text-invert); opacity: 0; }
+    .task-item.done .check-icon { opacity: 1; }
+    .task-label { flex: 1; min-width: 0; font-size: 14px; font-weight: 400; color: var(--text-primary); line-height: 20px; text-align: left; overflow-wrap: anywhere; }
+    .task-item.locked .task-label { color: var(--text-disable); }
+    .task-item.done .task-label { color: var(--text-secondary); text-decoration: line-through; text-decoration-color: var(--border-disable); }
+    .task-arrow { color: var(--icon-primary); font-size: 20px; cursor: pointer; }
+    .task-item.locked .task-arrow { color: var(--icon-disable); cursor: not-allowed; }
+    .task-arrow--success { color: var(--text-success); }
+    .btn--primary.is-disabled,
+    .btn--primary:disabled {
+      background: var(--bg-disable);
+      color: var(--text-disable);
+      cursor: not-allowed;
+    }
+
+    /* Btn bar sticky */
+    .btn-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--bg-surface-white);
+      border-top: 1px solid var(--bg-divider-grey);
+      padding: var(--spacing-xs) var(--spacing-md);
+      padding-bottom: calc(var(--spacing-xs) + env(safe-area-inset-bottom));
+      z-index: 100;
+    }
+
+    /* ════════════════════════════════
+       BOTTOM SHEET
+    ════════════════════════════════ */
+    .overlay {
+      position: absolute; inset: 0;
+      background: var(--bg-overlay); z-index: 400;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .overlay.open { opacity: 1; pointer-events: all; }
+
+    .bottom-sheet {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: var(--bg-surface-white);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      max-height: 82%;
+      display: flex; flex-direction: column;
+      transform: translateY(100%);
+      transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      z-index: 500;
+    }
+    .bottom-sheet.open { transform: translateY(0); }
+    .sheet-handle {
+      width: 40px; height: 4px;
+      background: var(--bg-surface-grey);
+      border-radius: var(--radius-xs);
+      margin: var(--spacing-xs) auto var(--spacing-xs); flex-shrink: 0;
+    }
+    .sheet-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 var(--spacing-md) var(--spacing-sm); flex-shrink: 0;
+      gap: var(--spacing-sm);
+    }
+    .sheet-title { font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 24px; flex: 1; }
+    .sheet-close {
+      width: 32px; height: 32px; background: var(--bg-surface-grey);
+      border: none; border-radius: 50%; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-secondary); flex-shrink: 0;
+    }
+    .sheet-body { overflow-y: auto; padding: 0 var(--spacing-md) var(--spacing-3xl); flex: 1; }
+
+    .info-field {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      padding: var(--spacing-sm) 0;
+      border-bottom: 1px solid var(--bg-divider-grey);
+    }
+    .info-field:last-child { border-bottom: none; }
+    .info-field__label {
+      flex: 0 0 124px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: var(--text-secondary);
+    }
+    .info-field__value {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+      color: var(--text-primary);
+      text-align: right;
+    }
+
+    #doc-sheet { max-height: 86%; }
+    #doc-sheet .sheet-body { padding-top: var(--spacing-xs); }
+    #doc-sheet .sheet-title { text-align: center; padding-left: 32px; }
+    .doc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-sm);
+      padding: var(--spacing-md) 0;
+      border-bottom: 1px solid var(--bg-divider-grey);
+    }
+    .doc-item:last-child { border-bottom: none; }
+    .doc-item__index {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-xs);
+      background: var(--bg-brand-secondary);
+      color: var(--text-brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+    .doc-item__content { flex: 1; min-width: 0; }
+    .doc-item__title {
+      font-size: 14px; font-weight: 700; line-height: 20px; color: var(--text-primary);
+    }
+    .doc-item__desc {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-secondary);
+      line-height: 20px;
+      margin-top: var(--spacing-2xs);
+    }
+    .doc-note {
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xs);
+      text-align: center;
+    }
+
+    /* ════════════════════════════════
+       CONGRATS MODAL
+    ════════════════════════════════ */
+    .modal {
+      position: absolute; inset: 0;
+      background: var(--bg-overlay); z-index: 600;
+      display: flex; align-items: flex-end;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .modal.open { opacity: 1; pointer-events: all; }
+    .modal-card {
+      background: var(--bg-surface-white);
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0; width: 100%;
+      padding: var(--spacing-xl) var(--spacing-xl) var(--spacing-3xl);
+      transform: translateY(40px); transition: transform 0.32s cubic-bezier(0.4,0,0.2,1);
+      display: flex; flex-direction: column; align-items: center; gap: var(--spacing-md);
+    }
+    .modal.open .modal-card { transform: translateY(0); }
+    .modal-gif { width: 120px; height: 120px; object-fit: contain; }
+    .modal-title { font-size: 24px; font-weight: 700; color: var(--text-primary); }
+    .modal-body { font-size: 14px; font-weight: 400; color: var(--text-secondary); text-align: center; line-height: 20px; }
+    .modal-actions { width: 100%; display: flex; flex-direction: column; gap: var(--spacing-xs); margin-top: var(--spacing-xs); }
+    .modal-continue {
+      background: transparent; border: none; font-size: 14px; font-weight: 700;
+      color: var(--text-secondary); cursor: pointer; padding: var(--spacing-xs); text-align: center;
+    }
+
+  </style>
+</head>
+<body>
+<div class="phone" id="phone">
+
+  <!-- ══ SCREEN 1: LOGIN ══ -->
+  <div class="screen active" id="screen-login">
+    <div class="status-bar status-bar--dark">
+      <span>9:41</span>
+      <div class="status-bar__right">
+        <span class="material-symbols-outlined" style="font-size:14px">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:14px">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:14px">battery_full</span>
+      </div>
+    </div>
+
+    <div class="login-body">
+      <div class="login-logo-wrap">
+        <img class="login-logo" src="logo_mag_white.png" alt="Masterise Group">
+        <p class="login-tagline">Ứng dụng dành cho Cán bộ nhân viên</p>
+      </div>
+      <div class="login-actions">
+        <button class="btn-ms" type="button">
+          <svg class="btn-ms__logo" viewBox="0 0 21 21">
+            <rect width="10" height="10" fill="#F25022"/>
+            <rect x="11" width="10" height="10" fill="#7FBA00"/>
+            <rect y="11" width="10" height="10" fill="#00A4EF"/>
+            <rect x="11" y="11" width="10" height="10" fill="#FFB900"/>
+          </svg>
+          Đăng nhập bằng Microsoft
+        </button>
+        <button class="btn-new-employee" type="button" onclick="goTo('screen-code')">
+          Bạn là nhân viên mới?
+        </button>
+      </div>
+    </div>
+
+    <div class="login-footer">Copyright © 2021 by Masterise Group</div>
+  </div>
+
+  <!-- ══ SCREEN 2: ONBOARD CODE ══ -->
+  <div class="screen" id="screen-code">
+    <div class="status-bar status-bar--dark" style="background:var(--bg-brand-primary)">
+      <span>9:41</span>
+      <div class="status-bar__right">
+        <span class="material-symbols-outlined" style="font-size:14px">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:14px">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:14px">battery_full</span>
+      </div>
+    </div>
+    <div class="nav-header">
+      <button class="nav-header__back" onclick="goTo('screen-login')" aria-label="Quay lại">
+        <span class="material-symbols-outlined">arrow_back_ios</span>
+      </button>
+      <span class="nav-header__title">Onboard nhân viên mới</span>
+    </div>
+
+    <div class="code-body">
+      <div class="code-title">Nhập mã onboard</div>
+      <div class="code-subtitle">Mã đã được gửi qua email <strong>tuna21@masterise.com</strong></div>
+
+      <div class="code-input-row" id="code-boxes">
+        <div class="code-char" id="cc-0"><div class="code-char__val"></div><div class="code-char__line"></div></div>
+        <div class="code-char" id="cc-1"><div class="code-char__val"></div><div class="code-char__line"></div></div>
+        <div class="code-char" id="cc-2"><div class="code-char__val"></div><div class="code-char__line"></div></div>
+        <div class="code-char" id="cc-3"><div class="code-char__val"></div><div class="code-char__line"></div></div>
+      </div>
+      <div class="code-error" id="code-error">Mã onboard chưa đúng. Vui lòng kiểm tra lại email chào mừng.</div>
+
+      <div class="code-continue-wrap">
+        <button class="btn btn--primary" id="code-continue-btn" disabled onclick="submitCode()">
+          Tiếp tục
+        </button>
+      </div>
+    </div>
+
+    <!-- QWERTY keyboard -->
+    <div class="qwerty-kb">
+      <div class="qwerty-row">
+        <button class="qkey" data-key="1">1</button><button class="qkey" data-key="2">2</button>
+        <button class="qkey" data-key="3">3</button><button class="qkey" data-key="4">4</button>
+        <button class="qkey" data-key="5">5</button><button class="qkey" data-key="6">6</button>
+        <button class="qkey" data-key="7">7</button><button class="qkey" data-key="8">8</button>
+        <button class="qkey" data-key="9">9</button><button class="qkey" data-key="0">0</button>
+      </div>
+      <div class="qwerty-row">
+        <button class="qkey" data-key="Q">Q</button><button class="qkey" data-key="W">W</button>
+        <button class="qkey" data-key="E">E</button><button class="qkey" data-key="R">R</button>
+        <button class="qkey" data-key="T">T</button><button class="qkey" data-key="Y">Y</button>
+        <button class="qkey" data-key="U">U</button><button class="qkey" data-key="I">I</button>
+        <button class="qkey" data-key="O">O</button><button class="qkey" data-key="P">P</button>
+      </div>
+      <div class="qwerty-row">
+        <div style="flex:0.5"></div>
+        <button class="qkey" data-key="A">A</button><button class="qkey" data-key="S">S</button>
+        <button class="qkey" data-key="D">D</button><button class="qkey" data-key="F">F</button>
+        <button class="qkey" data-key="G">G</button><button class="qkey" data-key="H">H</button>
+        <button class="qkey" data-key="J">J</button><button class="qkey" data-key="K">K</button>
+        <button class="qkey" data-key="L">L</button>
+        <div style="flex:0.5"></div>
+      </div>
+      <div class="qwerty-row">
+        <button class="qkey qkey--action" data-key="SHIFT">
+          <span class="material-symbols-outlined" style="font-size:18px">shift</span>
+        </button>
+        <button class="qkey" data-key="Z">Z</button><button class="qkey" data-key="X">X</button>
+        <button class="qkey" data-key="C">C</button><button class="qkey" data-key="V">V</button>
+        <button class="qkey" data-key="B">B</button><button class="qkey" data-key="N">N</button>
+        <button class="qkey" data-key="M">M</button>
+        <button class="qkey qkey--action qkey--del" data-key="DEL">
+          <span class="material-symbols-outlined" style="font-size:18px">backspace</span>
+        </button>
+      </div>
+      <div class="qwerty-row">
+        <button class="qkey qkey--action" data-key="123" style="font-size:13px">123</button>
+        <button class="qkey qkey--space" data-key="SPACE">space</button>
+        <button class="qkey qkey--action qkey--go" data-key="GO" onclick="if(!document.getElementById('code-continue-btn').disabled) submitCode()">Go</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 3: WELCOME ══ -->
+  <div class="screen" id="screen-welcome">
+    <div class="status-bar status-bar--light">
+      <span>9:41</span>
+      <div class="status-bar__right">
+        <span class="material-symbols-outlined" style="font-size:14px">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:14px">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:14px">battery_full</span>
+      </div>
+    </div>
+    <div class="welcome-topbar">
+      <div class="lang-toggle lang-toggle--light" style="margin-left:auto">
+        <button class="lang-btn active--light">Vi</button>
+        <button class="lang-btn">En</button>
+      </div>
+    </div>
+
+    <div class="welcome-scroll" id="welcome-scroll">
+      <div class="welcome-logo-wrap">
+        <img class="welcome-logo" src="logo_mag_brown.png" alt="Masterise Group">
+      </div>
+      <div class="welcome-intro">Chào mừng</div>
+      <div class="welcome-title">Masterise Group</div>
+      <div class="welcome-text">
+        <p>Chào mừng <strong>Nguyễn Anh Tú</strong> đến với Masterise và bắt đầu tham gia vào hành trình kiến tạo hệ sinh thái công nghệ lớn nhất Việt Nam.</p>
+        <p>Chúng tôi rất vui mừng khi được đồng hành cùng bạn trên chặng đường mới này với nhiều điều hào hứng và thú vị đang chờ bạn khám phá.</p>
+        <p>Chúng tôi hiểu rằng những bỡ ngỡ ban đầu là không thể tránh khỏi. Vì vậy, My Masterise sẽ giúp bạn nắm bắt những thông tin cần biết, những điều cần chuẩn bị, những quy định quan trọng, những công cụ hay dùng và các đầu mối liên hệ.</p>
+        <p>Chúc bạn sẽ có nhiều trải nghiệm đáng nhớ tại Masterise.</p>
+      </div>
+      <div id="welcome-sentinel" style="height:1px;flex-shrink:0;width:100%"></div>
+    </div>
+
+    <div class="welcome-cta-wrap" id="welcome-cta">
+      <button class="btn btn--primary" onclick="goTo('screen-home')">Tiếp tục</button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 4: HOME DASHBOARD ══ -->
+  <div class="screen" id="screen-home">
+    <div class="status-bar status-bar--light" style="background:transparent; position:relative; z-index:1; color:var(--text-invert)">
+      <span>9:41</span>
+      <div class="status-bar__right">
+        <span class="material-symbols-outlined" style="font-size:14px">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:14px">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:14px">battery_full</span>
+      </div>
+    </div>
+
+    <div class="home-scroll">
+      <!-- Hero -->
+      <div class="home-hero">
+        <div class="home-hero__topbar">
+          <button class="home-hero__exit" onclick="goTo('screen-login')">
+            Thoát
+            <span class="material-symbols-outlined" style="font-size:16px">logout</span>
+          </button>
+          <div class="lang-toggle lang-toggle--light">
+            <button class="lang-btn active--light">Vi</button>
+            <button class="lang-btn">En</button>
+          </div>
+        </div>
+        <div class="home-hero__content">
+          <div class="home-hero__avatar">
+            <img src="onboarding-task-img48.png" alt="Nguyễn Anh Tú">
+          </div>
+          <div class="home-hero__info">
+            <div class="home-hero__greeting">Chúc một ngày tốt lành</div>
+            <div class="home-hero__name">Nguyễn Anh Tú</div>
+            <div class="home-hero__position">Chuyên viên cao cấp Kỹ sư CN - UI/UX</div>
+            <button class="home-hero__link" onclick="openSheet('employee-sheet')">Xem đầy đủ thông tin</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Countdown (white card, below hero, outside hero bg) -->
+      <div style="padding: var(--spacing-md) var(--spacing-md) 0">
+        <div class="countdown-card" style="margin:0">
+          <div class="countdown-label">Đếm ngược đến ngày Onboard</div>
+          <div class="countdown-row">
+            <div class="countdown-unit">
+              <span class="countdown-unit__val" id="cd-days">14</span>
+              <span class="countdown-unit__lbl">Days</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-unit__val" id="cd-hours">06</span>
+              <span class="countdown-unit__lbl">Hours</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-unit__val" id="cd-mins">22</span>
+              <span class="countdown-unit__lbl">Min</span>
+            </div>
+            <div class="countdown-unit">
+              <span class="countdown-unit__val" id="cd-secs">48</span>
+              <span class="countdown-unit__lbl">Sec</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content -->
+      <div class="home-content" style="margin-top:var(--spacing-xs)">
+
+        <!-- Alert 1 -->
+        <div class="alert-banner alert-banner--warning">
+          <div class="alert-banner__icon-wrap">
+            <span class="material-symbols-outlined">description</span>
+          </div>
+          <div class="alert-banner__body">
+            <div class="alert-banner__text">Bạn chưa hoàn thành việc điền hồ sơ Thông tin ứng viên</div>
+            <div class="alert-banner__deadline">Thời hạn: 20/06/2026</div>
+            <button class="alert-banner__link" onclick="openExternal('https://masterise.example/candidate-profile')">Điền thông tin ứng viên</button>
+          </div>
+        </div>
+
+        <!-- Alert 2 -->
+        <div class="alert-banner alert-banner--warning">
+          <div class="alert-banner__icon-wrap">
+            <span class="material-symbols-outlined">folder_open</span>
+          </div>
+          <div class="alert-banner__body">
+            <div class="alert-banner__text">Thông tin cần biết về các loại hồ sơ cần chuẩn bị vào ngày nhận việc</div>
+            <button class="alert-banner__link" onclick="openSheet('doc-sheet')">Tìm hiểu thêm</button>
+          </div>
+        </div>
+
+        <!-- Onboard info card -->
+        <div class="section-card">
+          <div class="section-card__header">Thông tin Onboard</div>
+          <div class="info-row">
+            <span class="material-symbols-outlined info-row__icon">calendar_today</span>
+            <div>
+              <div class="info-row__label">Ngày Onboard · Thời hạn</div>
+              <div class="info-row__value">20/06/2026</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="material-symbols-outlined info-row__icon">location_on</span>
+            <div>
+              <div class="info-row__label">Địa điểm</div>
+              <div class="info-row__value">Tower 2, Times City, 458 Minh Khai, phường Vĩnh Tuy, Hà Nội</div>
+            </div>
+          </div>
+          <div class="info-row">
+            <div class="contact-avatar">
+              <span class="contact-avatar__initials">VA</span>
+            </div>
+            <div>
+              <div class="info-row__label">Liên lạc</div>
+              <div class="info-row__value">Vy Anh</div>
+              <a class="info-row__phone" href="tel:0938061128">SDT: 0938061128</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Resource image cards — "Sổ tay nhân viên" section -->
+        <div style="margin-top:var(--spacing-md);margin-bottom:var(--spacing-xs)">
+          <span class="home-section-title">Sổ tay nhân viên</span>
+        </div>
+
+        <button class="resource-img-card">
+          <div class="resource-img-card__cover" style="background-position:left center"></div>
+          <div class="resource-img-card__sub">Dành cho nhân viên mới</div>
+          <div class="resource-img-card__title">Sổ tay nhân viên</div>
+        </button>
+
+        <button class="resource-img-card" onclick="openSheet('doc-sheet')">
+          <div class="resource-img-card__cover" style="background-position:center 30%"></div>
+          <div class="resource-img-card__sub">Dành cho nhân viên mới</div>
+          <div class="resource-img-card__title">Danh mục giấy tờ cần thiết</div>
+        </button>
+
+        <button class="resource-img-card">
+          <div class="resource-img-card__cover" style="background-position:right center"></div>
+          <div class="resource-img-card__sub">Dành cho nhân viên mới</div>
+          <div class="resource-img-card__title">Quy trình hội nhập tại Masterise Group</div>
+        </button>
+
+        <!-- Office tour -->
+        <div class="resource-img-card">
+          <div class="resource-img-card__cover" style="background-position:center 70%"></div>
+          <div class="resource-img-card__sub">Dành cho nhân viên mới</div>
+          <div class="resource-title-row">
+            <div class="resource-img-card__title">Trải nghiệm Office tour</div>
+            <button class="office-section__link" style="flex-shrink:0">Xem tất cả</button>
+          </div>
+        </div>
+
+        <!-- Masterise Group locations -->
+        <div class="office-section">
+          <div class="office-section__header">
+            <div class="office-section__title">Masterise Group</div>
+          </div>
+          <div class="office-item">
+            <div class="office-item__icon">
+              <img src="map-img-64.png" style="width:64px;height:64px;object-fit:contain;" alt="">
+            </div>
+            <div class="office-item__body">
+              <div class="office-item__city">Hà Nội</div>
+              <div class="office-item__addr">Tòa One Mount, KĐT Times City, 458 Minh Khai, Phường Vĩnh Tuy, Thành phố Hà Nội</div>
+              <button class="office-item__map" onclick="openExternal('https://www.google.com/maps/search/?api=1&query=Times%20City%20458%20Minh%20Khai%20Ha%20Noi')">Xem bản đồ</button>
+            </div>
+          </div>
+          <div class="office-item">
+            <div class="office-item__icon">
+              <img src="map-img-64.png" style="width:64px;height:64px;object-fit:contain;" alt="">
+            </div>
+            <div class="office-item__body">
+              <div class="office-item__city">Hồ Chí Minh</div>
+              <div class="office-item__addr">Tầng 6, Tòa nhà Lumiere Riverside - Tháp West, 275 Võ Nguyên Giáp, Phường An Phú, Thành phố Hồ Chí Minh</div>
+              <button class="office-item__map" onclick="openExternal('https://www.google.com/maps/search/?api=1&query=Lumiere%20Riverside%20275%20Vo%20Nguyen%20Giap%20Thu%20Duc')">Xem bản đồ</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Social -->
+        <div class="social-section">
+          <div class="social-title">Kết nối với Masterise</div>
+          <div class="social-row">
+            <button class="social-icon" aria-label="Facebook" onclick="openExternal('https://www.facebook.com/masterisehomes')">f</button>
+            <button class="social-icon" aria-label="TikTok" onclick="openExternal('https://www.tiktok.com/@masterisehomes')">
+              <span class="material-symbols-outlined">music_note</span>
+            </button>
+            <button class="social-icon" aria-label="LinkedIn" onclick="openExternal('https://www.linkedin.com/company/masterise-group')">in</button>
+            <button class="social-icon" aria-label="Instagram" onclick="openExternal('https://www.instagram.com/masterisehomes')">
+              <span class="material-symbols-outlined" style="font-size:18px">photo_camera</span>
+            </button>
+            <button class="social-icon" aria-label="YouTube" onclick="openExternal('https://www.youtube.com/@MasteriseHomes')">
+              <span class="material-symbols-outlined">play_arrow</span>
+            </button>
+          </div>
+        </div>
+
+        <div style="height:8px"></div>
+      </div>
+
+    </div>
+
+    <!-- Sticky CTA -->
+    <div class="home-cta">
+      <button class="btn btn--primary" onclick="goTo('screen-tasks')">
+        Bắt đầu hành trình Onboard
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ SCREEN 5: TASKS ══ -->
+  <div class="screen" id="screen-tasks">
+    <div class="status-bar status-bar--dark" style="background:var(--bg-brand-primary)">
+      <span>9:41</span>
+      <div class="status-bar__right">
+        <span class="material-symbols-outlined" style="font-size:14px">signal_cellular_alt</span>
+        <span class="material-symbols-outlined" style="font-size:14px">wifi</span>
+        <span class="material-symbols-outlined" style="font-size:14px">battery_full</span>
+      </div>
+    </div>
+    <div class="nav-header">
+      <button class="nav-header__back" onclick="goTo('screen-home')" aria-label="Quay lại">
+        <span class="material-symbols-outlined">arrow_back_ios</span>
+      </button>
+      <span class="nav-header__title">Hành trình Onboard</span>
+    </div>
+
+    <div class="journey-scroll">
+      <div class="journey-panel">
+        <div class="journey-inform" role="status">
+          <img class="journey-inform__media" src="onboarding-task-img48.png" alt="">
+          <div class="journey-inform__message">Vào ngày onboard <span class="journey-inform__date">20/06/2026</span>, bạn hãy đánh dấu các mục sau nhé.</div>
+        </div>
+      </div>
+      <div class="journey-panel journey-panel--list">
+        <div class="journey-list" id="task-list"></div>
+      </div>
+    </div>
+
+    <div class="btn-bar">
+      <button class="btn btn--primary" id="journey-next-btn" onclick="advanceJourney()">Bước tiếp theo</button>
+    </div>
+  </div>
+
+  <!-- ══ EMPLOYEE INFO SHEET ══ -->
+  <div class="overlay" id="overlay-employee" onclick="closeSheet('employee-sheet')"></div>
+  <div class="bottom-sheet" id="employee-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Thông tin nhân viên</div>
+      <button class="sheet-close" onclick="closeSheet('employee-sheet')">
+        <span class="material-symbols-outlined" style="font-size:18px">close</span>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="info-field"><div class="info-field__label">Họ và tên</div><div class="info-field__value">Nguyễn Anh Tú</div></div>
+      <div class="info-field"><div class="info-field__label">Email</div><div class="info-field__value">tuna21@masterise.com</div></div>
+      <div class="info-field"><div class="info-field__label">Số điện thoại</div><div class="info-field__value">09382929191</div></div>
+      <div class="info-field"><div class="info-field__label">Ngày sinh</div><div class="info-field__value">20/10/1990</div></div>
+      <div class="info-field"><div class="info-field__label">Bộ phận</div><div class="info-field__value">Vận hành kinh doanh</div></div>
+      <div class="info-field"><div class="info-field__label">Chức danh</div><div class="info-field__value">Chuyên viên cao cấp Kỹ sư CN - UI/UX</div></div>
+      <div class="info-field"><div class="info-field__label">Tỉnh/TP làm việc</div><div class="info-field__value">Hà Nội</div></div>
+      <div class="info-field"><div class="info-field__label">Địa điểm làm việc</div><div class="info-field__value">Times City</div></div>
+      <div class="info-field"><div class="info-field__label">Quản lý trực tiếp</div><div class="info-field__value">Mai Hồ Điệp</div></div>
+    </div>
+  </div>
+
+  <!-- ══ DOCUMENT SHEET ══ -->
+  <div class="overlay" id="overlay-doc" onclick="closeSheet('doc-sheet')"></div>
+  <div class="bottom-sheet" id="doc-sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title">Hồ sơ cần chuẩn bị</div>
+      <button class="sheet-close" onclick="closeSheet('doc-sheet')">
+        <span class="material-symbols-outlined" style="font-size:18px">close</span>
+      </button>
+    </div>
+    <div class="sheet-body">
+      <div class="doc-item"><span class="doc-item__index">1</span><div class="doc-item__content"><div class="doc-item__title">Căn cước công dân</div><div class="doc-item__desc">Mang bản gốc để đối chiếu.</div></div></div>
+      <div class="doc-item"><span class="doc-item__index">2</span><div class="doc-item__content"><div class="doc-item__title">Sổ hộ khẩu</div><div class="doc-item__desc">Mang theo bản gốc hoặc chuẩn bị ảnh chụp (rõ nét, chụp toàn bộ bìa và trang thông tin.</div></div></div>
+      <div class="doc-item"><span class="doc-item__index">3</span><div class="doc-item__content"><div class="doc-item__title">Bằng cấp</div><div class="doc-item__desc">Mang bản gốc để đối chiếu tại ngày nhận việc.</div></div></div>
+      <div class="doc-item"><span class="doc-item__index">4</span><div class="doc-item__content"><div class="doc-item__title">Giấy xác nhận về tư pháp</div><div class="doc-item__desc">- Mẫu số 01 về tình trạng tiền án, tiền sự (không áp dụng với CTV).<br>- Giữ nguyên bản cứng, có dấu của cơ quan thẩm quyền.<br>- Mang theo giấy hẹn trả hồ sơ nếu chưa chuẩn bị kịp hồ sơ.</div></div></div>
+    </div>
+  </div>
+
+  <!-- ══ CONGRATS MODAL ══ -->
+  <div class="modal" id="modal-congrats">
+    <div class="modal-card">
+      <img class="modal-gif" src="onboarding_success_gif.gif" alt="Chúc mừng">
+      <div class="modal-title">Chúc mừng</div>
+      <div class="modal-body">Bạn đã được cung cấp tài khoản làm việc và chính thức trở thành nhân viên One Mount. Vui lòng chọn <strong>Đăng xuất</strong> và đăng nhập lại bằng tài khoản được cấp để bắt đầu trải nghiệm nhé.</div>
+      <div class="modal-actions">
+        <button class="btn btn--primary" onclick="logout()">Đăng xuất</button>
+        <button class="modal-continue" onclick="closeModal()">Tiếp tục</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /phone -->
+
+<script>
+  /* ── Navigation ── */
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  /* ── OTP keyboard ── */
+  let codeInput = [];
+  const CODE_LEN = 4;
+  const VALID_ONBOARD_CODE = '1111';
+
+  document.querySelectorAll('.qkey').forEach(k => {
+    const key = k.dataset.key;
+    if (!key || key === 'GO' || key === 'SHIFT' || key === '123' || key === 'SPACE') return;
+    k.addEventListener('click', () => {
+      if (key === 'DEL') {
+        codeInput.pop();
+      } else if (codeInput.length < CODE_LEN) {
+        codeInput.push(key);
+      }
+      document.getElementById('code-boxes').classList.remove('has-error');
+      document.getElementById('code-error').classList.remove('visible');
+      renderCode();
+    });
+  });
+
+  function renderCode() {
+    for (let i = 0; i < CODE_LEN; i++) {
+      const cc = document.getElementById('cc-' + i);
+      cc.querySelector('.code-char__val').textContent = codeInput[i] || '';
+      cc.classList.toggle('filled', !!codeInput[i]);
+    }
+    document.getElementById('code-continue-btn').disabled = codeInput.length < CODE_LEN;
+  }
+
+  function submitCode() {
+    if (codeInput.join('') === VALID_ONBOARD_CODE) {
+      goTo('screen-welcome');
+      return;
+    }
+    document.getElementById('code-boxes').classList.add('has-error');
+    document.getElementById('code-error').classList.add('visible');
+  }
+
+  /* ── Welcome scroll-to-unlock ── */
+  const wScroll = document.getElementById('welcome-scroll');
+  const wCta = document.getElementById('welcome-cta');
+  const wSentinel = document.getElementById('welcome-sentinel');
+
+  const revealObs = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) wCta.classList.add('visible');
+  }, { root: wScroll, threshold: 0.9 });
+  revealObs.observe(wSentinel);
+
+  /* ── Countdown ── */
+  const onboardDate = new Date('2026-06-20T08:50:00+07:00');
+  const isPreOnboard = () => new Date() < onboardDate;
+
+  function updateCountdown() {
+    const diff = Math.max(0, onboardDate - new Date());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById('cd-days').textContent = String(d).padStart(2,'0');
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-mins').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-secs').textContent = String(s).padStart(2,'0');
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ── Journey tasks ── */
+  const tasks = [
+    { id: 1, label: 'Đừng quên mang bình nước nhé' },
+    { id: 2, label: 'Tới công ty lúc 08:50' },
+    { id: 3, label: 'Check-in tại quầy lễ tân' },
+    { id: 4, label: 'Gặp đầu mối tuyển dụng của bạn' },
+    { id: 5, label: 'Nhận laptop và tài khoản công việc', triggerCongrats: true },
+    { id: 6, label: 'Đăng nhập ứng dụng My Masterise' },
+    { id: 7, label: 'Làm quen với tính năng xin nghỉ phép và các tính năng khác' },
+    { id: 8, label: 'Tải hồ sơ lên ứng dụng My Masterise' },
+    { id: 9, label: 'Ký Hợp đồng lao động' },
+    { id: 10, label: 'Tham gia Đào tạo hội nhập' },
+    { id: 11, label: 'Vượt qua bài Quiz' },
+    { id: 12, label: 'Tham quan văn phòng' },
+    { id: 13, label: 'Về bộ phận làm việc' },
+    { id: 14, label: 'Tìm tủ locker' },
+    { id: 15, label: 'Tham gia các kênh hữu ích' },
+    { id: 16, label: 'Tham gia gặp Quản lý trực tiếp để đặt mục tiêu công việc' },
+    { id: 17, label: 'Ăn trưa cùng đồng nghiệp' },
+    { id: 18, label: 'Nhận Welcome Kit độc đáo' },
+  ];
+  const completed = new Set();
+  const checkable = tasks.filter(t => !t.noteOnly).length;
+
+  function renderTasks() {
+    const list = document.getElementById('task-list');
+    const locked = isPreOnboard();
+    list.innerHTML = '';
+    tasks.forEach(t => {
+      const done = completed.has(t.id);
+      const el = document.createElement('button');
+      el.className = 'task-item' + (done ? ' done' : '') + (t.noteOnly ? ' note-only' : '') + (locked && !t.noteOnly ? ' locked' : '');
+      el.disabled = locked && !t.noteOnly;
+      el.innerHTML = t.noteOnly
+        ? `<span class="material-symbols-outlined" style="font-size:20px;color:var(--text-brand);flex-shrink:0">info</span>
+           <span class="task-label">${t.label}</span>`
+        : `<div class="task-check">
+             <span class="material-symbols-outlined check-icon">check</span>
+           </div>
+           <span class="task-label">${t.label}</span>
+           <span class="material-symbols-outlined task-arrow">chevron_right</span>`;
+      if (!t.noteOnly && !locked) {
+        el.addEventListener('click', () => {
+          done ? completed.delete(t.id) : completed.add(t.id);
+          updateProgress();
+          renderTasks();
+          if (!done && t.triggerCongrats) setTimeout(openModal, 400);
+        });
+      }
+      list.appendChild(el);
+    });
+  }
+
+  function updateProgress() {
+    const done = completed.size;
+    const nextBtn = document.getElementById('journey-next-btn');
+    const locked = isPreOnboard();
+    nextBtn.disabled = locked || done < checkable;
+    nextBtn.classList.toggle('is-disabled', nextBtn.disabled);
+  }
+
+  function advanceJourney() {
+    if (isPreOnboard()) return;
+    const next = tasks.find(t => !t.noteOnly && !completed.has(t.id));
+    if (!next) return;
+    completed.add(next.id);
+    updateProgress();
+    renderTasks();
+    if (next.triggerCongrats) setTimeout(openModal, 400);
+  }
+
+  renderTasks();
+  updateProgress();
+
+  /* ── Sheets ── */
+  function openSheet(sheetId) {
+    const ovId = sheetId === 'employee-sheet' ? 'overlay-employee' : 'overlay-doc';
+    document.getElementById(ovId).classList.add('open');
+    document.getElementById(sheetId).classList.add('open');
+  }
+  function closeSheet(sheetId) {
+    const ovId = sheetId === 'employee-sheet' ? 'overlay-employee' : 'overlay-doc';
+    document.getElementById(ovId).classList.remove('open');
+    document.getElementById(sheetId).classList.remove('open');
+  }
+
+  function openExternal(url) {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+
+  /* ── Modal ── */
+  function openModal() { document.getElementById('modal-congrats').classList.add('open'); }
+  function closeModal() { document.getElementById('modal-congrats').classList.remove('open'); }
+  function logout() {
+    closeModal();
+    completed.clear();
+    renderTasks();
+    updateProgress();
+    codeInput = [];
+    document.getElementById('code-boxes').classList.remove('has-error');
+    document.getElementById('code-error').classList.remove('visible');
+    renderCode();
+    goTo('screen-login');
+  }
+
+  /* Move overlays/sheets/modal inside phone for correct stacking */
+  const phone = document.getElementById('phone');
+  ['screen-login','screen-code','screen-welcome','screen-home','screen-tasks'].forEach(id => {
+    phone.appendChild(document.getElementById(id));
+  });
+  ['overlay-employee','employee-sheet','overlay-doc','doc-sheet','modal-congrats'].forEach(id => {
+    phone.appendChild(document.getElementById(id));
+  });
+</script>
+</body>
+</html>

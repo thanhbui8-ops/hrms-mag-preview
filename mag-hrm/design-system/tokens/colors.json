@@ -1,0 +1,535 @@
+{
+  "$meta": {
+    "source": "Figma — MAG / My Masterise [Internal]",
+    "collections": [
+      "Primitives",
+      "Tokens (Semantics)"
+    ],
+    "modes": [
+      "Brand MAG HRM (default)",
+      "Brand MOM"
+    ],
+    "note": "All values are real, read directly from Figma variables."
+  },
+  "primitives": {
+    "mag-group": {
+      "500": "#876C47",
+      "400s": "#9F896C",
+      "300s": "#DBD3C8",
+      "200s": "#E7E2DA",
+      "100s": "#F3F0ED",
+      "400": "#876C47CC",
+      "300": "#876C474D",
+      "200": "#876C4733",
+      "100": "#876C471A"
+    },
+    "mom": {
+      "500": "#1E1464",
+      "400s": "#4B4383",
+      "300s": "#BBB9D1",
+      "200s": "#D2D0E0",
+      "100s": "#E8E7EF",
+      "400": "#1E1464CC",
+      "300": "#1E14644D",
+      "200": "#1E146433",
+      "100": "#1E14641A"
+    },
+    "ink": {
+      "500": "#000000",
+      "400s": "#666666",
+      "300s": "#B3B3B3",
+      "200s": "#E5E5E5",
+      "100s": "#F2F2F2",
+      "400": "#00000099",
+      "300": "#0000004D",
+      "200": "#0000001A",
+      "100": "#0000000D"
+    },
+    "blue": {
+      "500": "#2169E8",
+      "400s": "#5989FF",
+      "300s": "#C1D3FF",
+      "200s": "#EAF0FF",
+      "100s": "#F5F8FF",
+      "400": "#2169E8CC",
+      "300": "#2169E84D",
+      "200": "#2169E81A",
+      "100": "#2169E80D"
+    },
+    "green": {
+      "500": "#00BC3C",
+      "400s": "#33C963",
+      "300s": "#B3EBC5",
+      "200s": "#E5F8EB",
+      "100s": "#F2FCF5",
+      "400": "#00BC3CCC",
+      "300": "#00BC3C4D",
+      "200": "#00BC3C1A",
+      "100": "#00BC3C0D"
+    },
+    "orange": {
+      "500": "#FF821E",
+      "400s": "#FF9B4B",
+      "300s": "#FFDABB",
+      "200s": "#FFF3E8",
+      "100s": "#FFF9F4",
+      "400": "#FF821ECC",
+      "300": "#FF821E4D",
+      "200": "#FF821E1A",
+      "100": "#FF821E0D"
+    },
+    "red": {
+      "500": "#E60A32",
+      "400s": "#EB3B5B",
+      "300s": "#F7B6C2",
+      "200s": "#FCE7EB",
+      "100s": "#FEF3F5",
+      "400": "#E60A32CC",
+      "300": "#E60A324D",
+      "200": "#E60A321A",
+      "100": "#E60A320D"
+    },
+    "white": {
+      "500": "#FFFFFF",
+      "400": "#FFFFFFB2",
+      "300": "#FFFFFF66",
+      "200": "#FFFFFF4D",
+      "100": "#FFFFFF1A"
+    },
+    "others": {
+      "yellow": "#FEB300",
+      "background_light": "#FAFAFA",
+      "background_dark": "#F2F3F4"
+    }
+  },
+  "semantic": {
+    "border": {
+      "primary": {
+        "magHrm": {
+          "value": "#876C47",
+          "ref": "color/mag-group/mag-group-500"
+        },
+        "mom": {
+          "value": "#1E1464",
+          "ref": "color/mom/mom-500"
+        }
+      },
+      "enable": {
+        "magHrm": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        },
+        "mom": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        }
+      },
+      "disable": {
+        "magHrm": {
+          "value": "#E5E5E5",
+          "ref": "color/ink/Ink-200s"
+        },
+        "mom": {
+          "value": "#E5E5E5",
+          "ref": "color/ink/Ink-200s"
+        }
+      },
+      "error": {
+        "magHrm": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        },
+        "mom": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        }
+      }
+    },
+    "bg": {
+      "page": {
+        "magHrm": {
+          "value": "#FAFAFA",
+          "ref": "color/others/background_light"
+        },
+        "mom": {
+          "value": "#FAFAFA",
+          "ref": "color/others/background_light"
+        }
+      },
+      "surface-white": {
+        "magHrm": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        },
+        "mom": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        }
+      },
+      "surface-grey": {
+        "magHrm": {
+          "value": "#F2F2F2",
+          "ref": "color/ink/Ink-100s"
+        },
+        "mom": {
+          "value": "#F2F2F2",
+          "ref": "color/ink/Ink-100s"
+        }
+      },
+      "divider-grey": {
+        "magHrm": {
+          "value": "#0000000D",
+          "ref": "color/ink/Ink-100"
+        },
+        "mom": {
+          "value": "#0000000D",
+          "ref": "color/ink/Ink-100"
+        }
+      },
+      "divider-white": {
+        "magHrm": {
+          "value": "#FFFFFF66",
+          "ref": "color/white/White-300"
+        },
+        "mom": {
+          "value": "#FFFFFF66",
+          "ref": "color/white/White-300"
+        }
+      },
+      "overlay": {
+        "magHrm": {
+          "value": "#0000004D",
+          "ref": "color/ink/Ink-300"
+        },
+        "mom": {
+          "value": "#0000004D",
+          "ref": "color/ink/Ink-300"
+        }
+      },
+      "disable": {
+        "magHrm": {
+          "value": "#F2F2F2",
+          "ref": "color/ink/Ink-100s"
+        },
+        "mom": {
+          "value": "#F2F2F2",
+          "ref": "color/ink/Ink-100s"
+        }
+      },
+      "brand-primary": {
+        "magHrm": {
+          "value": "#876C47",
+          "ref": "color/mag-group/mag-group-500"
+        },
+        "mom": {
+          "value": "#1E1464",
+          "ref": "color/mom/mom-500"
+        }
+      },
+      "brand-secondary": {
+        "magHrm": {
+          "value": "#F3F0ED",
+          "ref": "color/mag-group/mag-group-100s"
+        },
+        "mom": {
+          "value": "#E8E7EF",
+          "ref": "color/mom/mom-100s"
+        }
+      },
+      "info-primary": {
+        "magHrm": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        },
+        "mom": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        }
+      },
+      "info-secondary": {
+        "magHrm": {
+          "value": "#EAF0FF",
+          "ref": "color/blue/Blue-200s"
+        },
+        "mom": {
+          "value": "#EAF0FF",
+          "ref": "color/blue/Blue-200s"
+        }
+      },
+      "warning-primary": {
+        "magHrm": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        },
+        "mom": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        }
+      },
+      "warning-secondary": {
+        "magHrm": {
+          "value": "#FFF3E8",
+          "ref": "color/orange/Orange-200s"
+        },
+        "mom": {
+          "value": "#FFF3E8",
+          "ref": "color/orange/Orange-200s"
+        }
+      },
+      "error-primary": {
+        "magHrm": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        },
+        "mom": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        }
+      },
+      "error-secondary": {
+        "magHrm": {
+          "value": "#FCE7EB",
+          "ref": "color/red/Red-200s"
+        },
+        "mom": {
+          "value": "#FCE7EB",
+          "ref": "color/red/Red-200s"
+        }
+      },
+      "success-primary": {
+        "magHrm": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        },
+        "mom": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        }
+      },
+      "success-secondary": {
+        "magHrm": {
+          "value": "#E5F8EB",
+          "ref": "color/green/Green-200s"
+        },
+        "mom": {
+          "value": "#E5F8EB",
+          "ref": "color/green/Green-200s"
+        }
+      },
+      "bold": {
+        "magHrm": {
+          "value": "#000000",
+          "ref": "color/ink/Ink-500"
+        },
+        "mom": {
+          "value": "#000000",
+          "ref": "color/ink/Ink-500"
+        }
+      }
+    },
+    "text": {
+      "brand": {
+        "magHrm": {
+          "value": "#876C47",
+          "ref": "color/mag-group/mag-group-500"
+        },
+        "mom": {
+          "value": "#1E1464",
+          "ref": "color/mom/mom-500"
+        }
+      },
+      "primary": {
+        "magHrm": {
+          "value": "#000000",
+          "ref": "color/ink/Ink-500"
+        },
+        "mom": {
+          "value": "#000000",
+          "ref": "color/ink/Ink-500"
+        }
+      },
+      "secondary": {
+        "magHrm": {
+          "value": "#666666",
+          "ref": "color/ink/Ink-400s"
+        },
+        "mom": {
+          "value": "#666666",
+          "ref": "color/ink/Ink-400s"
+        }
+      },
+      "placeholder": {
+        "magHrm": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        },
+        "mom": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        }
+      },
+      "disable": {
+        "magHrm": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        },
+        "mom": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        }
+      },
+      "invert": {
+        "magHrm": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        },
+        "mom": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        }
+      },
+      "success": {
+        "magHrm": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        },
+        "mom": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        }
+      },
+      "info": {
+        "magHrm": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        },
+        "mom": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        }
+      },
+      "warning": {
+        "magHrm": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        },
+        "mom": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        }
+      },
+      "error": {
+        "magHrm": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        },
+        "mom": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        }
+      }
+    },
+    "icon": {
+      "primary": {
+        "magHrm": {
+          "value": "#666666",
+          "ref": "color/ink/Ink-400s"
+        },
+        "mom": {
+          "value": "#666666",
+          "ref": "color/ink/Ink-400s"
+        }
+      },
+      "inverse": {
+        "magHrm": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        },
+        "mom": {
+          "value": "#FFFFFF",
+          "ref": "color/white/White-500"
+        }
+      },
+      "placeholder": {
+        "magHrm": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        },
+        "mom": {
+          "value": "#B3B3B3",
+          "ref": "color/ink/Ink-300s"
+        }
+      },
+      "disable": {
+        "magHrm": {
+          "value": "#E5E5E5",
+          "ref": "color/ink/Ink-200s"
+        },
+        "mom": {
+          "value": "#E5E5E5",
+          "ref": "color/ink/Ink-200s"
+        }
+      },
+      "brand": {
+        "magHrm": {
+          "value": "#876C47",
+          "ref": "color/mag-group/mag-group-500"
+        },
+        "mom": {
+          "value": "#1E1464",
+          "ref": "color/mom/mom-500"
+        }
+      },
+      "success": {
+        "magHrm": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        },
+        "mom": {
+          "value": "#00BC3C",
+          "ref": "color/green/Green-500"
+        }
+      },
+      "info": {
+        "magHrm": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        },
+        "mom": {
+          "value": "#2169E8",
+          "ref": "color/blue/Blue-500"
+        }
+      },
+      "warning": {
+        "magHrm": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        },
+        "mom": {
+          "value": "#FF821E",
+          "ref": "color/orange/Orange-500"
+        }
+      },
+      "error": {
+        "magHrm": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        },
+        "mom": {
+          "value": "#E60A32",
+          "ref": "color/red/Red-500"
+        }
+      },
+      "attention": {
+        "magHrm": {
+          "value": "#FEB300",
+          "ref": "color/others/yellow"
+        },
+        "mom": {
+          "value": "#FFFFFF",
+          "ref": "#FFFFFF"
+        }
+      }
+    }
+  }
+}

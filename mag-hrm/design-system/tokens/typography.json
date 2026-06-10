@@ -1,0 +1,133 @@
+{
+  "$meta": {
+    "source": "Figma — Primitives (typo/*) + Text Styles",
+    "fontFamily": "SVN-Cera (single family used across all roles)"
+  },
+  "fontFamily": {
+    "heading": "SVN-Cera",
+    "text": "SVN-Cera"
+  },
+  "fontWeight": {
+    "regular": "Regular",
+    "bold": "Bold"
+  },
+  "fontSize": {
+    "xs": 10,
+    "sm": 12,
+    "md": 14,
+    "lg": 16,
+    "xl": 18,
+    "2xl": 20,
+    "3xl": 24,
+    "4xl": 28,
+    "5xl": 32
+  },
+  "lineHeight": {
+    "xs": 12,
+    "sm": 20,
+    "md": 24,
+    "lg": 28,
+    "xl": 32,
+    "2xl": 40
+  },
+  "textStyles": {
+    "Heading/H1": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 32,
+      "lineHeight": 40,
+      "letterSpacing": 0
+    },
+    "Heading/H2": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 28,
+      "lineHeight": 32,
+      "letterSpacing": 0
+    },
+    "Heading/H3": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 24,
+      "lineHeight": 32,
+      "letterSpacing": 0
+    },
+    "Heading/H4": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 20,
+      "lineHeight": 28,
+      "letterSpacing": 0
+    },
+    "Heading/H5": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 18,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "Heading/H6": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "Text LG/Regular": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Regular",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "Text LG/Bold": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 16,
+      "lineHeight": 24,
+      "letterSpacing": 0
+    },
+    "Text Base/Regular": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Regular",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Text Base/Bold": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 14,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Text SM/Regular": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Regular",
+      "fontSize": 12,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Text SM/Bold": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 12,
+      "lineHeight": 20,
+      "letterSpacing": 0
+    },
+    "Text ESM/Regular": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Regular",
+      "fontSize": 10,
+      "lineHeight": 12,
+      "letterSpacing": 0
+    },
+    "Text ESM/Bold": {
+      "fontFamily": "SVN-Cera",
+      "weight": "Bold",
+      "fontSize": 10,
+      "lineHeight": 12,
+      "letterSpacing": 0
+    }
+  }
+}

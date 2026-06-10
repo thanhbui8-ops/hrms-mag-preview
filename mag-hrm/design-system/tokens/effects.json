@@ -1,0 +1,35 @@
+{
+  "$meta": {
+    "source": "Figma — Effect Styles",
+    "type": "drop-shadow"
+  },
+  "shadow": {
+    "small": {
+      "type": "drop-shadow",
+      "color": "#0000000D",
+      "offsetX": 0,
+      "offsetY": 3,
+      "blur": 9,
+      "spread": 0,
+      "css": "0px 3px 9px 0px rgba(0,0,0,0.05)"
+    },
+    "large": {
+      "type": "drop-shadow",
+      "color": "#0000000D",
+      "offsetX": 0,
+      "offsetY": 14,
+      "blur": 35,
+      "spread": 0,
+      "css": "0px 14px 35px 0px rgba(0,0,0,0.05)"
+    },
+    "none": {
+      "type": "drop-shadow",
+      "color": "#00000000",
+      "offsetX": 0,
+      "offsetY": 3,
+      "blur": 7,
+      "spread": 0,
+      "css": "none"
+    }
+  }
+}

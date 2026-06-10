@@ -1,0 +1,24 @@
+{
+  "$meta": {
+    "source": "Figma — Primitives (spacing/*, radius/*) + Tokens aliases",
+    "unit": "px",
+    "note": "Semantic spacing tokens alias 1:1 to primitives (identical in both brand modes). spacing/none = 0 is token-only."
+  },
+  "spacing": {
+    "none": 0,
+    "3xs": 2,
+    "2xs": 4,
+    "xs": 8,
+    "sm": 12,
+    "md": 16,
+    "lg": 20,
+    "xl": 24,
+    "2xl": 28,
+    "3xl": 32,
+    "4xl": 40
+  },
+  "radius": {
+    "xs": 8,
+    "sm": 12
+  }
+}
